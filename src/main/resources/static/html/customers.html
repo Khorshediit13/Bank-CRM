@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers · BankCRM</title>
+    <link rel="icon" href="/images/favicon.svg">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/customers.css">
+    <script type="module" src="/js/customers.js"></script>
+</head>
+<body class="workspace" data-page="customers">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="/html/dashboard.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 11 11-7 11 7H5zm2 3v10m6-10v10m6-10v10m6-10v10M4 27h24"/></svg></span><span>BankCRM<small>RELATIONSHIP WORKSPACE</small></span></a>
+        <p class="nav-label">Workspace</p>
+        <nav aria-label="Main navigation"><a href="/html/dashboard.html" class="nav-link "><span class="nav-icon" aria-hidden="true">▦</span>Overview</a><a href="/html/customers.html" class="nav-link active" aria-current="page"><span class="nav-icon" aria-hidden="true">♙</span>Customers</a><a href="/html/accounts.html" class="nav-link "><span class="nav-icon" aria-hidden="true">▤</span>Accounts</a></nav>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+            <div class="breadcrumb">Workspace <span>/</span> <strong>Customers</strong></div>
+            <time id="today" class="topbar-date"></time>
+            <div class="user-avatar" aria-hidden="true">AD</div>
+            <div class="user-details"><strong id="currentUser">Employee</strong><small>Demo account</small></div>
+            <button class="icon-button" id="logoutButton" aria-label="Sign out" title="Sign out">↪</button>
+        </header>
+        <section class="content">
+            <div class="page-heading"><div><p class="eyebrow">Relationship workspace</p><h1>Customers</h1><p class="subtitle">Maintain customer details and build stronger relationships.</p></div><button class="primary" id="addCustomer">＋ Add customer</button></div>
+            <p id="pageMessage" class="message" role="status" aria-live="polite" hidden></p>
+            
+<section class="panel">
+    <div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="customerSearch" aria-label="Search customers" placeholder="Search name, email or phone…"></label><span class="record-count" id="recordCount">Loading…</span></div>
+    <div class="table-scroll"><table><thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Address</th><th>Action</th></tr></thead><tbody id="customerTableBody"><tr><td colspan="5" class="empty">Loading customers…</td></tr></tbody></table></div>
+</section>
+<dialog id="customerDialog" aria-labelledby="customerDialogTitle">
+    <div class="dialog-heading"><div><p class="eyebrow">Customer relationships</p><h2 id="customerDialogTitle">Add a customer</h2></div><button class="icon-button" type="button" data-close="customerDialog" aria-label="Close dialog">×</button></div>
+    <form id="customerForm"><div class="form-grid">
+        <label>Full name<input id="name" name="name" required maxlength="100" placeholder="Customer's full name" autocomplete="name"></label>
+        <label>Email address<input id="email" name="email" type="email" required maxlength="150" placeholder="name@example.com" autocomplete="email"></label>
+        <label>Phone number<input id="phone" name="phone" type="tel" required maxlength="24" minlength="7" pattern="[+0-9 \(\)\-]{7,24}" placeholder="01700000000" autocomplete="tel"></label>
+        <label>Address<input id="address" name="address" required maxlength="255" placeholder="Area, city" autocomplete="street-address"></label>
+        <p id="formMessage" class="message span-2" role="alert" hidden></p>
+    </div><div class="dialog-footer"><button type="button" class="button" data-close="customerDialog">Cancel</button><button type="submit" class="primary">Save customer</button></div></form>
+</dialog>
+        </section>
+    </main>
+</body>
+</html>

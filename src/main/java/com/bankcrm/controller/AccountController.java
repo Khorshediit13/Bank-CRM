@@ -8,7 +8,7 @@ import com.bankcrm.service.AccountService;
 
 @RestController
 @RequestMapping("/api/accounts")
-@CrossOrigin(origins = "*")
+
 public class AccountController {
 
     @Autowired

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounts · BankCRM</title>
+    <link rel="icon" href="/images/favicon.svg">
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/accounts.css">
+    <script type="module" src="/js/accounts.js"></script>
+</head>
+<body class="workspace" data-page="accounts">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="/html/dashboard.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 11 11-7 11 7H5zm2 3v10m6-10v10m6-10v10m6-10v10M4 27h24"/></svg></span><span>BankCRM<small>RELATIONSHIP WORKSPACE</small></span></a>
+        <p class="nav-label">Workspace</p>
+        <nav aria-label="Main navigation"><a href="/html/dashboard.html" class="nav-link "><span class="nav-icon" aria-hidden="true">▦</span>Overview</a><a href="/html/customers.html" class="nav-link "><span class="nav-icon" aria-hidden="true">♙</span>Customers</a><a href="/html/accounts.html" class="nav-link active" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Accounts</a></nav>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+            <div class="breadcrumb">Workspace <span>/</span> <strong>Accounts</strong></div>
+            <time id="today" class="topbar-date"></time>
+            <div class="user-avatar" aria-hidden="true">AD</div>
+            <div class="user-details"><strong id="currentUser">Employee</strong><small>Demo account</small></div>
+            <button class="icon-button" id="logoutButton" aria-label="Sign out" title="Sign out">↪</button>
+        </header>
+        <section class="content">
+            <div class="page-heading"><div><p class="eyebrow">Relationship workspace</p><h1>Accounts</h1><p class="subtitle">Keep account records connected to the right customer.</p></div><button class="primary" id="addAccount">＋ Add account</button></div>
+            <p id="pageMessage" class="message" role="status" aria-live="polite" hidden></p>
+            
+<section class="panel">
+    <div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="accountSearch" aria-label="Search accounts" placeholder="Search account number or customer…"></label><div class="toolbar-right"><select id="typeFilter" aria-label="Filter account type"><option value="">All account types</option><option value="Savings">Savings</option><option value="Current">Current</option></select><span class="record-count" id="recordCount">Loading…</span></div></div>
+    <div class="table-scroll"><table><thead><tr><th>Account number</th><th>Customer</th><th>Type</th><th>Reference balance (BDT)</th><th>Action</th></tr></thead><tbody id="accountTableBody"><tr><td colspan="5" class="empty">Loading accounts…</td></tr></tbody></table></div>
+</section>
+<dialog id="accountDialog" aria-labelledby="accountDialogTitle">
+    <div class="dialog-heading"><div><p class="eyebrow">Account relationships</p><h2 id="accountDialogTitle">Add an account record</h2></div><button class="icon-button" type="button" data-close="accountDialog" aria-label="Close dialog">×</button></div>
+    <form id="accountForm"><div class="form-grid">
+        <label class="span-2">Customer<select id="accountCustomerId" name="customerId" required><option value="">Select a customer</option></select></label>
+        <label>Account number<input id="accountNumber" name="accountNumber" required minlength="4" maxlength="30" pattern="[A-Za-z0-9\-]{4,30}" placeholder="e.g. DEMO-10001"></label>
+        <label>Account type<select id="accountType" name="accountType" required><option value="Savings">Savings</option><option value="Current">Current</option></select></label>
+        <label class="span-2">Reference balance (BDT)<input id="balance" name="balance" type="number" min="0" max="999999999.99" step="0.01" value="0.00" required></label>
+        <p class="form-note span-2">This records an account relationship. It does not open a real bank account or transfer funds.</p>
+        <p id="formMessage" class="message span-2" role="alert" hidden></p>
+    </div><div class="dialog-footer"><button type="button" class="button" data-close="accountDialog">Cancel</button><button type="submit" class="primary">Save account</button></div></form>
+</dialog>
+        </section>
+    </main>
+</body>
+</html>
