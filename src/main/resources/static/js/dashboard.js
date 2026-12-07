@@ -1,5 +1,5 @@
 import { isWorker } from "./work.js";
-import { $, icon, esc, human, date, can, badge } from "./core.js";
+import { $, icon, esc, human, date, can, badge, state } from "./core.js";
 
 import { api } from "./api.js";
 
