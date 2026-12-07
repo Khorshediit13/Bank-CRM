@@ -43,3 +43,23 @@ The `mysql` profile requires HTTPS, secure session cookies and disabled demo dat
 The Compose database runs on a private internal network. Configure a verified TLS JDBC connection if the database moves across hosts or untrusted networks; the supplied internal-network JDBC URL does not provide database transport encryption. Restrict database, backup, local secret and certificate permissions. OS/container image updates, backup encryption and restore rehearsal are deployment responsibilities.
 
 Review `SECURITY-REVIEW.md` before public use: the Spring 3.x dependency line retains two scanner findings for unused MVC features and vendor-only security patches for other unused Spring Security features. Move to a supported patched vendor release or plan a tested framework upgrade before production approval. Do not treat this project as penetration-tested or certified banking software.
+
+## Run with MySQL on your laptop
+
+For a fresh installation, use a dedicated schema. If the server already contains an older two-table schema, leave it intact and use a new schema for Flyway.
+
+1. Start the **MySQL Server service**. MySQL Workbench does not need to remain open.
+2. Open `deploy/mysql-local.sql` in Workbench, replace its password placeholder, then execute it using your database administrator account. It creates `bankcrm_full` and a project-specific user.
+3. In Eclipse: **Run → Run Configurations → Java Application → BankcrmApplication → Environment**. Add:
+
+| Variable | Value |
+|---|---|
+| SPRING_PROFILES_ACTIVE | local |
+| DB_USERNAME | bankcrm |
+| DB_PASSWORD | The password you chose in step 2 |
+| BOOTSTRAP_PASSWORD | Your new admin password, at least 6 characters and at most 72 UTF-8 bytes |
+
+4. Apply → Run. Open http://localhost:8080. Sign in as `admin` using your bootstrap password.
+5. This profile creates the initial admin, Principal Branch and Customer Relations department, without fictional customer records. Create employees and customers from the UI. The bootstrap password is used only when the database contains no users; changing the variable later does not reset existing passwords.
+
+If your MySQL port or host differs, add `DB_URL=jdbc:mysql://localhost:3306/bankcrm_full?serverTimezone=UTC` with the correct values. Keep credentials in environment variables, not Git.

@@ -2,7 +2,7 @@
 
 ## Windows demo
 
-1. ZIP extract করে BankCRM folder খোলো। Java 21 লাগবে। Eclipse-এর Java 21 runtime থাকলেও launcher সেটি খুঁজে নেয়।
+1. GitHub থেকে clone বা ZIP download করে BankCRM folder খোলো। Java 21 দিয়ে project folder-এ `mvnw.cmd clean package` চালাও। আগে থেকেই runnable JAR থাকলে build ধাপটি বাদ দিতে পারো।
 2. **Start-BankCRM.cmd** ডাবল-ক্লিক করো। নতুন database হলে launcher প্রথম admin password সেট করতে বলবে। আগের database থাকলে সেই account-এর password ব্যবহার করো।
 3. Console-এ application start হলে browser-এ **http://localhost:8080/** খোলো। Username **admin**।
 4. App বন্ধ করতে console-এ **Ctrl+C** চাপো।
