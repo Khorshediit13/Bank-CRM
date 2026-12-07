@@ -1,0 +1,12 @@
+target/
+data/
+.git/
+.env
+backups/
+local-backup/
+deploy/certs/
+*.log
+
+config/
+
+BankCRM-Submission.zip

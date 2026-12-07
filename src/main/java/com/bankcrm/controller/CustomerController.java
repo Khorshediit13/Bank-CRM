@@ -1,41 +1,59 @@
 package com.bankcrm.controller;
 
-import com.bankcrm.entity.Customer;
-import com.bankcrm.service.CustomerService;
-
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
+import com.bankcrm.entity.*;
+import com.bankcrm.repository.*;
+import com.bankcrm.service.CrmService;
+import org.springframework.data.domain.Page;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/customers")
-
+@RequestMapping("/api/v1/customers")
 public class CustomerController {
 
-    private final CustomerService customerService;
+  private final CustomerRepository repo;
+  private final CrmService service;
 
-    public CustomerController(CustomerService customerService) {
-        this.customerService = customerService;
-    }
+  public CustomerController(CustomerRepository repo, CrmService service) {
+    this.repo = repo;
+    this.service = service;
+  }
 
-    @GetMapping
-    public List<Customer> getAllCustomers() {
-        return customerService.getAllCustomers();
-    }
+  @GetMapping
+  @PreAuthorize("hasAuthority('CUSTOMER_VIEW')")
+  public Page<Customer> list(
+      @RequestParam(defaultValue = "") String search,
+      @RequestParam(defaultValue = "") String status,
+      @RequestParam(required = false) Long customerId,
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "20") int size) {
+    return repo.findAll(
+        CrmService.search(Customer.class, search, status, customerId), CrmService.page(page, size));
+  }
 
-    @PostMapping
-    public Customer createCustomer(@RequestBody Customer customer) {
-        return customerService.saveCustomer(customer);
-    }
+  @GetMapping("/{id}")
+  @PreAuthorize("hasAuthority('CUSTOMER_VIEW')")
+  public Customer get(@PathVariable long id) {
+    return service.get(Customer.class, id);
+  }
 
-    @DeleteMapping("/{id}")
-    public void deleteCustomer(@PathVariable Long id) {
-        customerService.deleteCustomer(id);
-    }
+  @PostMapping
+  @ResponseStatus(org.springframework.http.HttpStatus.CREATED)
+  @PreAuthorize("hasAuthority('CUSTOMER_CREATE')")
+  public Customer create(@RequestBody Customer input) {
+    return service.save(Customer.class, null, input, "customers");
+  }
+
+  @PutMapping("/{id}")
+  @PreAuthorize("hasAuthority('CUSTOMER_UPDATE')")
+  public Customer update(@PathVariable long id, @RequestBody Customer input) {
+    return service.save(Customer.class, id, input, "customers");
+  }
+
+  @DeleteMapping("/{id}")
+  @ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+  @PreAuthorize("hasAuthority('CUSTOMER_DELETE')")
+  public void delete(@PathVariable long id) {
+    service.deleteCustomer(id);
+  }
 }

@@ -1,44 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your workspace at a glance · BankCRM</title>
-    <link rel="icon" href="/images/favicon.svg">
-    <link rel="stylesheet" href="/css/common.css">
-    <link rel="stylesheet" href="/css/dashboard.css">
-    <script type="module" src="/js/dashboard.js"></script>
-</head>
-<body class="workspace" data-page="dashboard">
-    <aside class="sidebar" id="sidebar">
-        <a class="brand" href="/html/dashboard.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 11 11-7 11 7H5zm2 3v10m6-10v10m6-10v10m6-10v10M4 27h24"/></svg></span><span>BankCRM<small>RELATIONSHIP WORKSPACE</small></span></a>
-        <p class="nav-label">Workspace</p>
-        <nav aria-label="Main navigation"><a href="/html/dashboard.html" class="nav-link active" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span>Overview</a><a href="/html/customers.html" class="nav-link "><span class="nav-icon" aria-hidden="true">♙</span>Customers</a><a href="/html/accounts.html" class="nav-link "><span class="nav-icon" aria-hidden="true">▤</span>Accounts</a></nav>
-    </aside>
-    <main class="main">
-        <header class="topbar">
-            <button class="icon-button mobile-menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
-            <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
-            <time id="today" class="topbar-date"></time>
-            <div class="user-avatar" aria-hidden="true">AD</div>
-            <div class="user-details"><strong id="currentUser">Employee</strong><small>Demo account</small></div>
-            <button class="icon-button" id="logoutButton" aria-label="Sign out" title="Sign out">↪</button>
-        </header>
-        <section class="content">
-            <div class="page-heading"><div><p class="eyebrow">Relationship workspace</p><h1>Your workspace at a glance</h1><p class="subtitle">A clear view of your customers and their account relationships.</p></div><a class="button primary" href="/html/customers.html?new=1">＋ Add customer</a></div>
-            <p id="pageMessage" class="message" role="status" aria-live="polite" hidden></p>
-            
-<div class="stats">
-    <article class="stat"><div class="stat-label">Total customers <span aria-hidden="true">♙</span></div><strong id="customerCount">—</strong><p>Customer relationships</p></article>
-    <article class="stat"><div class="stat-label">Linked accounts <span aria-hidden="true">▤</span></div><strong id="accountCount">—</strong><p>Across your customer portfolio</p></article>
-    <article class="stat"><div class="stat-label">Savings accounts <span aria-hidden="true">◈</span></div><strong id="savingsCount">—</strong><p>Savings account records</p></article>
-    <article class="stat"><div class="stat-label">Current accounts <span aria-hidden="true">▧</span></div><strong id="currentCount">—</strong><p>Current account records</p></article>
-</div>
-<div class="overview-grid">
-    <section class="panel"><div class="panel-heading"><div><h2>Recently added customers</h2><p>Your latest customer records</p></div><a href="/html/customers.html" class="text-link">View all ↗</a></div><div class="table-scroll"><table><thead><tr><th>Customer</th><th>Email</th><th>Phone</th></tr></thead><tbody id="recentCustomers"><tr><td colspan="3" class="empty">Loading customers…</td></tr></tbody></table></div></section>
-    <section class="panel quick-panel"><div class="panel-heading"><h2>Quick actions</h2></div><div class="quick-actions"><a href="/html/customers.html?new=1"><span class="action-icon">＋</span><div><strong>Add a customer</strong><small>Start a new customer relationship</small></div><span>→</span></a><a href="/html/accounts.html?new=1"><span class="action-icon">▤</span><div><strong>Create an account record</strong><small>Link an account to a customer</small></div><span>→</span></a></div></section>
-</div>
-        </section>
-    </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="BankCRM customer relationships, service requests and branch operations"
+    />
+    <title>BankCRM · Relationship workspace</title>
+    <link rel="icon" href="/images/favicon.svg" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <script type="module" src="/js/boot.js"></script>
+  </head>
+
+  <body data-page="dashboard">
+    <div id="app"><div class="boot">Opening BankCRM…</div></div>
+    <dialog id="editor" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>

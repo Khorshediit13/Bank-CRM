@@ -1,74 +1,50 @@
 package com.bankcrm.entity;
 
+import com.fasterxml.jackson.annotation.*;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
+import java.time.*;
 
 @Entity
 @Table(name = "accounts")
-public class Account {
+public class Account extends BaseRecord {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @NotNull
+  @Column(name = "customer_id", nullable = false)
+  public Long customerId;
 
-    @Column(nullable = false, unique = true)
-    private String accountNumber;
+  @NotBlank
+  @Size(max = 255)
+  @Column(name = "account_number", nullable = false, unique = true)
+  public String accountNumber;
 
-    @Column(nullable = false)
-    private String accountType;
+  @NotBlank
+  @Size(max = 255)
+  @Column(name = "account_type", nullable = false)
+  public String accountType = "SAVINGS";
 
-    @Column(nullable = false)
-    private Double balance;
+  @NotNull
+  @DecimalMin("0.00")
+  @Digits(integer = 17, fraction = 2)
+  @Column(name = "balance", nullable = false, precision = 19, scale = 2)
+  public BigDecimal balance = new BigDecimal("0.00");
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "customer_id", nullable = false)
-    private Customer customer;
+  @NotBlank
+  @Size(max = 255)
+  @Column(name = "currency", nullable = false)
+  public String currency = "BDT";
 
-    public Account() {}
+  @NotBlank
+  @Size(max = 255)
+  @Column(name = "status", nullable = false)
+  public String status = "ACTIVE";
 
-    public Account(String accountNumber, String accountType, Double balance, Customer customer) {
-        this.accountNumber = accountNumber;
-        this.accountType = accountType;
-        this.balance = balance;
-        this.customer = customer;
-    }
+  @NotNull
+  @Column(name = "branch_id", nullable = false)
+  public Long branchId;
 
-    public Long getId() { 
-        return id; 
-    }
-    
-    public void setId(Long id) { 
-        this.id = id; 
-    }
-
-    public String getAccountNumber() { 
-        return accountNumber; 
-    }
-    
-    public void setAccountNumber(String accountNumber) { 
-        this.accountNumber = accountNumber; 
-    }
-
-    public String getAccountType() { 
-        return accountType; 
-    }
-    
-    public void setAccountType(String accountType) { 
-        this.accountType = accountType; 
-    }
-
-    public Double getBalance() { 
-        return balance; 
-    }
-    
-    public void setBalance(Double balance) { 
-        this.balance = balance; 
-    }
-
-    public Customer getCustomer() { 
-        return customer; 
-    }
-    
-    public void setCustomer(Customer customer) { 
-        this.customer = customer; 
-    }
+  @NotNull
+  @Column(name = "opening_date", nullable = false)
+  public LocalDate openingDate;
 }

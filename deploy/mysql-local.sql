@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS bankcrm_full CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS 'bankcrm'@'localhost' IDENTIFIED BY 'REPLACE_WITH_YOUR_DATABASE_PASSWORD';
+GRANT ALL PRIVILEGES ON bankcrm_full.* TO 'bankcrm'@'localhost';

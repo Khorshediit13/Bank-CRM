@@ -1,40 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign in · BankCRM</title>
-    <link rel="icon" href="/images/favicon.svg">
-    <link rel="stylesheet" href="/css/common.css">
-    <link rel="stylesheet" href="/css/login.css">
-    <script type="module" src="/js/login.js"></script>
-</head>
-<body class="login-page">
-    <main class="login-layout">
-        <section class="login-art" aria-label="BankCRM introduction">
-            <a class="brand" href="/index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 11 11-7 11 7H5zm2 3v10m6-10v10m6-10v10m6-10v10M4 27h24"/></svg></span><span>BankCRM<small>RELATIONSHIP WORKSPACE</small></span></a>
-            <div class="login-story">
-                <p class="eyebrow">Built around your customers</p>
-                <h1>Better relationships.<br>Every interaction.</h1>
-                <p class="story-copy">A shared workspace for customer service, branch teams, and relationship managers.</p>
-            </div>
-            <p class="art-footer">BANKCRM &nbsp; / &nbsp; CUSTOMER RELATIONSHIP MANAGEMENT</p>
-            <div class="rings" aria-hidden="true"></div>
-        </section>
-        <section class="login-panel">
-            <form id="loginForm" class="login-form">
-                <p class="eyebrow muted">Welcome to BankCRM</p>
-                <h2>Sign in to your workspace</h2>
-                <p class="subtitle">Use your demo employee account to continue.</p>
-                <label for="username">Username</label>
-                <input id="username" name="username" autocomplete="username" placeholder="Enter your username" required autofocus>
-                <label for="password">Password</label>
-                <div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button id="togglePassword" type="button" class="reveal" aria-label="Show password" aria-pressed="false">Show</button></div>
-                <p id="pageMessage" class="message" role="alert" hidden></p>
-                <button class="primary login-submit" type="submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
-                <p class="login-note">Internship demo · Your session expires after 30 minutes of inactivity.</p>
-            </form>
-        </section>
-    </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="BankCRM customer relationships, service requests and branch operations"
+    />
+    <title>BankCRM · Relationship workspace</title>
+    <link rel="icon" href="/images/favicon.svg" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <script type="module" src="/js/boot.js"></script>
+  </head>
+
+  <body>
+    <div id="app"><div class="boot">Opening BankCRM…</div></div>
+    <dialog id="editor" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
 </html>

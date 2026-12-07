@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://mysql:3306/bankcrm?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+
+    username: ${DB_USERNAME:bankcrm}
+
+    password: ${DB_PASSWORD}
+
+bankcrm:
+  seed: false
+
+  bootstrap-password: ${BOOTSTRAP_PASSWORD}
+
+server:
+  forward-headers-strategy: framework
+
+  servlet:
+    session:
+      cookie:
+        secure: true
+
+bankcrm.security.require-https: true
+springdoc.api-docs.enabled: false
+springdoc.swagger-ui.enabled: false

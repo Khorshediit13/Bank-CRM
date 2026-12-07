@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+globalThis.document={querySelector:()=>({}),body:{dataset:{}}};
+const root='../src/main/resources/static/js/';
+const {meta}=await import(root+'meta.js');
+const {state}=await import(root+'core.js');
+const {renderTable}=await import(root+'table.js');
+const {api}=await import(root+'api.js');
+state.me={permissions:['CUSTOMER_VIEW'],user:{id:1}};
+state.lookups={customers:[],branches:[],officers:[],departments:[]};
+for(const [name,definition] of Object.entries(meta)) {
+ assert.ok(definition.columns?.length,name+' has columns');
+ assert.match(renderTable([],name),/No /);
+}
+assert.match(renderTable([{id:1,name:'<script>x</script>',cif:'T'}],'customers'),/&lt;script&gt;/);
+assert.doesNotMatch(renderTable([{id:1,name:'<script>x</script>',cif:'T'}],'customers'),/<script>/);
+let captured;
+globalThis.fetch=async(url,options)=>{captured={url,options};return {ok:true,status:200,json:async()=>({ok:true}),blob:async()=>new Blob(['test'])};};
+state.csrf={headerName:'X-CSRF-TOKEN',token:'unit-test-token'};
+await api('customers',{method:'POST',body:'{}'});
+assert.equal(captured.url,'/api/v1/customers');
+assert.equal(captured.options.headers['X-CSRF-TOKEN'],'unit-test-token');
+assert.equal(captured.options.credentials,'same-origin');
+assert.equal(captured.options.headers['Content-Type'],'application/json');
+assert.ok(await api('reports/customers.csv',{responseType:'blob'}) instanceof Blob);
+console.log('Frontend units passed: module tables, HTML escaping, shared URL, CSRF, cookies and binary responses.');
+const {canManageWork,isWorker,isWorkManager}=await import(root+'work.js');
+state.me={user:{id:7,role:'CUSTOMER_SERVICE'},permissions:['COMPLAINT_MANAGE']};
+assert.equal(isWorker(),true);
+assert.equal(canManageWork('complaints',{id:1,assignedOfficerId:7}),true);
+assert.equal(canManageWork('complaints',{id:1,assignedOfficerId:8}),false);
+state.me.user.role='BRANCH_MANAGER';
+assert.equal(isWorkManager(),true);
+assert.equal(canManageWork('service-requests',{id:1,assignedOfficerId:8}),true);
+console.log('Assignment UI permission checks passed.');

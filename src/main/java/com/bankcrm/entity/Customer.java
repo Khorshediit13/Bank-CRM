@@ -1,74 +1,73 @@
 package com.bankcrm.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.*;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import java.time.*;
 
 @Entity
 @Table(name = "customers")
-public class Customer {
+public class Customer extends BaseRecord {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @NotBlank
+  @Size(max = 255)
+  @Column(name = "cif", nullable = false, unique = true)
+  public String cif;
 
-    private String name;
-    private String email;
-    private String phone;
-    private String address;
+  @NotBlank
+  @Size(max = 255)
+  @Column(name = "name", nullable = false)
+  public String name;
 
-    // Default Constructor
-    public Customer() {
-    }
+  @NotBlank
+  @Size(max = 255)
+  @Column(name = "identity_number", nullable = false, unique = true)
+  public String identityNumber;
 
-    // Parameterized Constructor
-    public Customer(String name, String email, String phone, String address) {
-        this.name = name;
-        this.email = email;
-        this.phone = phone;
-        this.address = address;
-    }
+  @Past
+  @Column(name = "date_of_birth")
+  public LocalDate dateOfBirth;
 
-    // Getters and Setters
-    public Long getId() {
-        return id;
-    }
+  @Size(max = 255)
+  @Column(name = "gender")
+  public String gender;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+  @NotBlank
+  @Size(max = 255)
+  @Pattern(regexp = "[+0-9 ()-]{7,24}")
+  @Column(name = "mobile", nullable = false)
+  public String mobile;
 
-    public String getName() {
-        return name;
-    }
+  @Size(max = 255)
+  @Email
+  @Column(name = "email")
+  public String email;
 
-    public void setName(String name) {
-        this.name = name;
-    }
+  @NotBlank
+  @Size(max = 4000)
+  @Column(name = "address", nullable = false, length = 4000)
+  public String address;
 
-    public String getEmail() {
-        return email;
-    }
+  @Size(max = 255)
+  @Column(name = "occupation")
+  public String occupation;
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+  @NotBlank
+  @Size(max = 255)
+  @Column(name = "customer_type", nullable = false)
+  public String customerType = "INDIVIDUAL";
 
-    public String getPhone() {
-        return phone;
-    }
+  @NotBlank
+  @Size(max = 255)
+  @Column(name = "risk_category", nullable = false)
+  public String riskCategory = "LOW";
 
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
+  @NotNull
+  @Column(name = "branch_id", nullable = false)
+  public Long branchId;
 
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
+  @NotBlank
+  @Size(max = 255)
+  @Column(name = "status", nullable = false)
+  public String status = "ACTIVE";
 }

@@ -32,3 +32,26 @@ build/
 ### VS Code ###
 .vscode/
 .metadata/
+
+target/
+data/
+.env
+*.log
+.idea/
+.vscode/
+runtime/
+bankcrm.jar
+
+.metadata/
+.classpath
+.project
+.settings/
+local-backup/
+backups/
+deploy/certs/
+*.sql.gz
+
+config/local-secrets.properties
+config/*secrets*
+
+BankCRM-Submission.zip

@@ -1,5 +1,0 @@
-.badge { display:inline-block; color:var(--green); background:#ecf5e9; border-radius:5px; padding:5px 9px; font-size:10px; }
-.badge.current { background:#f8f1de; color:#937627; }
-.toolbar-right { display:flex; align-items:center; gap:15px; }
-.toolbar-right select { min-height:40px; width:auto; font-size:12px; }
-@media(max-width:760px) { .toolbar-right { flex-wrap:wrap; } }

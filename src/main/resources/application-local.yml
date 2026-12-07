@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/bankcrm_full?serverTimezone=UTC}
+
+    username: ${DB_USERNAME:bankcrm}
+
+    password: ${DB_PASSWORD}
+
+bankcrm:
+  seed: false
+
+  bootstrap-password: ${BOOTSTRAP_PASSWORD}
+
+server:
+  address: 127.0.0.1
+
+  port: ${PORT:8080}
